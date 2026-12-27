@@ -6,11 +6,17 @@ Kinder beantworten Fragen mit fünf Antwortmöglichkeiten. Jede richtige Antwort
 
 ## Spielregeln
 
-- Eine Runde hat 10 Fragen: 3 Logik, 2 „Was passt nicht?“, 3 Tiere verstehen, 2 Tierwissen.
-- Richtig beim ersten Versuch: 5 Punkte. Beim zweiten: 2 Punkte.
-- Fehlende Sterne lassen sich am Ende noch anzünden.
-- Drei Stufen: 6–7, 8–9 und 10–12 Jahre.
+- Eine Runde: 5 Tierfragen, dann die Schulpause mit 8 Fragen, dann noch 5 Tierfragen.
+- Die letzten zwei Tierfragen sind Kniffelfragen aus der nächsthöheren Stufe.
+- Richtig beim ersten Versuch: 5 Punkte, bei Kniffelfragen 10. Beim zweiten Versuch: 2 Punkte. Höchstens 100 Punkte.
+- Fehlende Sterne lassen sich am Ende noch anzünden. Es gibt 12 Sternbilder zu sammeln.
+- Drei Stufen: 6–7, 8–9 und 10–12 Jahre. In der Stufe 6–7 darf man die Schulpause auslassen.
+- Eine angefangene Runde kann man später weiterspielen.
 - Der Lautsprecher liest Frage und Antworten vor, wenn das Gerät eine Sprachausgabe hat.
+
+## Schulpause
+
+Fragen aus Deutsch, Mathe, HSU, Englisch, Musik und Kunst, angelehnt an den LehrplanPLUS Grundschule Bayern. Der Lehrplan gilt für die Klassen 3 und 4 gemeinsam. Die Matheaufgaben bleiben im Zahlenraum der 3. Klasse und bekommen immer neue Zahlen. Jedes Fach lässt sich auf der Startseite auch einzeln üben. Was beim ersten Versuch falsch war, kommt später wieder.
 
 ## Starten
 
@@ -25,7 +31,7 @@ Kinder beantworten Fragen mit fünf Antwortmöglichkeiten. Jede richtige Antwort
 
 ## Eigene Fragen
 
-Alle Fragen stehen in `js/fragen.js`, sortiert nach Stufe. Eine neue Zeile genügt:
+Die Tierfragen stehen in `js/fragen.js` und `js/fragen-extra.js`, die Schulfragen in `js/schule.js`. Eine neue Zeile genügt:
 
 ```js
 ['🐱', 'Frage?', 'Richtige Antwort', ['Falsch 1', 'Falsch 2', 'Falsch 3', 'Falsch 4'], 'Erklärung'],
@@ -35,7 +41,7 @@ Bei „Was passt nicht?“ steht das unpassende Ding immer an letzter Stelle. Da
 
 ## Datenschutz
 
-Keine Anmeldung, keine Werbung, kein Tracking. Das Spiel lädt nichts von fremden Servern. Gesammelte Sternbilder speichert nur der eigene Browser.
+Keine Anmeldung, keine Werbung, kein Tracking. Das Spiel lädt nichts von fremden Servern. Sternbilder, die laufende Runde und die Übungsfragen speichert nur der eigene Browser.
 
 ## Schriften
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Zvezdara</title>
-<meta name="claude:search" content="Ein deutsches Lernspiel für Kinder von 6 bis 12 Jahren über Tiere und logisches Denken. Kinder lösen Multiple-Choice-Fragen mit fünf Antworten und zünden damit Sterne an, bis ein Tier-Sternbild am Abendhimmel leuchtet. Tierquiz, Logikrätsel, Was passt nicht.">
-<meta name="description" content="Tierquiz und Logikrätsel für Kinder von 6 bis 12 Jahren.">
+<meta name="claude:search" content="Ein deutsches Lernspiel für Kinder von 6 bis 12 Jahren über Tiere und logisches Denken. Kinder lösen Multiple-Choice-Fragen mit fünf Antworten und zünden damit Sterne an, bis ein Tier-Sternbild am Abendhimmel leuchtet. Tierquiz, Logikrätsel, Was passt nicht, dazu eine Schulpause mit Fragen aus Deutsch, Mathe, HSU, Englisch, Musik und Kunst für die 3. Klasse in Bayern.">
+<meta name="description" content="Tierquiz, Logikrätsel und Schulfragen für Kinder von 6 bis 12 Jahren.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b3aa8'/%3E%3Cpath d='M16 4l3.5 8.2 8.5.7-6.500 5.600 2 8.500L16 22.500 8.500 27l2-8.500L4 12.900l8.500-.7z' fill='%23ffe27a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -39,12 +39,15 @@
   <section id="start">
     <h1>Zvezdara</h1>
     <p class="intro">Löse Tierrätsel und zünde Sterne an. Zehn Sterne ergeben ein Tier am Himmel.</p>
+    <button id="weiterspielen" class="haupt" hidden>Runde weiterspielen</button>
     <h2 id="wahl">Wie alt bist du?</h2>
     <div class="stufen" role="group" aria-labelledby="wahl">
       <button data-stufe="1"><b>6–7</b> Jahre</button>
       <button data-stufe="2"><b>8–9</b> Jahre</button>
       <button data-stufe="3"><b>10–12</b> Jahre</button>
     </div>
+    <h2>Schulfragen üben, 3. Klasse</h2>
+    <div id="faecher" class="faecher"></div>
     <h2 class="links">Deine Sternbilder</h2>
     <svg class="sitzt" viewBox="0 -10 132 126" aria-hidden="true"><use href="#fuchs"/></svg>
     <ul id="album" class="album"></ul>
@@ -61,7 +64,7 @@
     </div>
     <div class="blatt" id="blatt">
       <div class="fragekopf">
-        <div><p id="emoji" class="emoji" aria-hidden="true"></p><h2 id="frage" tabindex="-1"></h2></div>
+        <div><p id="etikett" class="etikett"></p><p id="emoji" class="emoji" aria-hidden="true"></p><h2 id="frage" tabindex="-1"></h2></div>
         <button id="vorlesen" class="rund" aria-label="Frage vorlesen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg></button>
       </div>
       <div id="antworten" class="antworten"></div>
@@ -74,10 +77,13 @@
     <svg id="grossbild" class="sternbild" viewBox="-6 -4 112 108" role="img"></svg>
     <h2 id="ergebnis" tabindex="-1"></h2>
     <p id="ergebnistext"></p>
+    <ul id="liste" class="liste"></ul>
     <div class="knoepfe"><button id="nochmal" class="haupt"></button><button id="heim" class="neben">Zur Startseite</button></div>
   </section>
 </main>
 <script src="js/fragen.js"></script>
+<script src="js/fragen-extra.js"></script>
+<script src="js/schule.js"></script>
 <script src="js/spiel.js"></script>
 </body>
 </html>

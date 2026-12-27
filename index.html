@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zvezdara</title>
+<meta name="claude:search" content="Ein deutsches Lernspiel für Kinder von 6 bis 12 Jahren über Tiere und logisches Denken. Kinder lösen Multiple-Choice-Fragen mit fünf Antworten und zünden damit Sterne an, bis ein Tier-Sternbild am Abendhimmel leuchtet. Tierquiz, Logikrätsel, Was passt nicht.">
+<meta name="description" content="Tierquiz und Logikrätsel für Kinder von 6 bis 12 Jahren.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b3aa8'/%3E%3Cpath d='M16 4l3.5 8.2 8.5.7-6.500 5.600 2 8.500L16 22.500 8.500 27l2-8.500L4 12.900l8.500-.7z' fill='%23ffe27a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="szene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="abend" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#27349c"/><stop offset=".5" stop-color="#5a4fc0"/><stop offset=".74" stop-color="#d9679f"/><stop offset=".9" stop-color="#ffa07a"/>
+  </linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#abend)"/>
+  <g id="himmelspunkte" fill="#fff"></g>
+  <path fill="#7a3f94" d="M0 640Q160 560 330 620T690 590 1010 610 1200 570V800H0z"/>
+  <g transform="translate(840 500)"><!-- Sternwarte -->
+    <path fill="#4b2f86" d="M-46 110V44H46v66z"/><path fill="#f3e9ff" d="M-52 46a52 52 0 0 1 104 0z"/>
+    <path fill="#27349c" d="M-4 46 18-1l17 9-17 38z"/><path fill="#ffe27a" d="m8 26 34-52 13 8-32 53z"/>
+    <path fill="#c9b3ea" d="M-54 44H54v9H-54z"/><path fill="#ffe27a" d="M-12 110V84a12 12 0 0 1 24 0v26z"/>
+  </g>
+  <g id="baeume" fill="#33246f"></g>
+  <path fill="#1d1a55" d="M0 730Q220 650 480 710T900 700 1200 720V800H0z"/>
+  <g class="fuchs" transform="translate(250 592)"><g id="fuchs">
+    <path fill="#e8622c" d="M66 112C120 116 134 78 112 44 116 82 92 88 66 86z"/><path fill="#fff3e6" d="M112 44c14 14 16 32 9 46-10-4-14-20-9-46z"/>
+    <path fill="#f5793b" d="M20 114C14 78 26 52 44 48c22 6 34 32 32 66z"/><path fill="#fff3e6" d="M24 114c-2-24 2-42 10-54 10 14 12 34 10 54z"/>
+    <path fill="#f5793b" d="M8 34 10-8l20 16h14L62-8l4 40C62 50 48 58 34 62 24 56 12 48 8 34z"/>
+    <path fill="#5a2436" d="m14 0 1 14 9-6zm44 0-9 8 8 6z"/>
+    <path fill="#fff3e6" d="M9 36c10-2 18 4 25 15 8-11 20-17 31-16-4 14-17 22-31 27C22 56 12 48 9 36z"/>
+    <circle cx="24" cy="29" r="4" fill="#2a1233"/><circle cx="48" cy="29" r="4" fill="#2a1233"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="49.500" cy="27.500" r="1.300" fill="#fff"/>
+    <ellipse cx="34.500" cy="50" rx="5" ry="3.800" fill="#2a1233"/>
+  </g></g>
+</svg>
+
+<main>
+  <section id="start">
+    <h1>Zvezdara</h1>
+    <p class="intro">Löse Tierrätsel und zünde Sterne an. Zehn Sterne ergeben ein Tier am Himmel.</p>
+    <h2 id="wahl">Wie alt bist du?</h2>
+    <div class="stufen" role="group" aria-labelledby="wahl">
+      <button data-stufe="1"><b>6–7</b> Jahre</button>
+      <button data-stufe="2"><b>8–9</b> Jahre</button>
+      <button data-stufe="3"><b>10–12</b> Jahre</button>
+    </div>
+    <h2 class="links">Deine Sternbilder</h2>
+    <svg class="sitzt" viewBox="0 -10 132 126" aria-hidden="true"><use href="#fuchs"/></svg>
+    <ul id="album" class="album"></ul>
+  </section>
+
+  <section id="spiel" hidden>
+    <div class="himmel">
+      <header>
+        <button id="ende" class="rund" aria-label="Spiel beenden">✕</button>
+        <p id="nummer"></p>
+        <p id="punkte" class="punkte"></p>
+      </header>
+      <svg id="bild" class="sternbild" viewBox="-6 -4 112 108" role="img"></svg>
+    </div>
+    <div class="blatt" id="blatt">
+      <div class="fragekopf">
+        <div><p id="emoji" class="emoji" aria-hidden="true"></p><h2 id="frage" tabindex="-1"></h2></div>
+        <button id="vorlesen" class="rund" aria-label="Frage vorlesen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg></button>
+      </div>
+      <div id="antworten" class="antworten"></div>
+      <div id="rueck" class="rueck" aria-live="polite"></div>
+      <button id="weiter" class="haupt" hidden></button>
+    </div>
+  </section>
+
+  <section id="fertig" hidden>
+    <svg id="grossbild" class="sternbild" viewBox="-6 -4 112 108" role="img"></svg>
+    <h2 id="ergebnis" tabindex="-1"></h2>
+    <p id="ergebnistext"></p>
+    <div class="knoepfe"><button id="nochmal" class="haupt"></button><button id="heim" class="neben">Zur Startseite</button></div>
+  </section>
+</main>
+<script src="js/fragen.js"></script>
+<script src="js/spiel.js"></script>
+</body>
+</html>
